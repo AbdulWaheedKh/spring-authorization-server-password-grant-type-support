@@ -1,37 +1,40 @@
-There are three projects 
+# Spring Authorization Server — Password Grant Extension Demo
 
-1) SpringAuthorizationServer
-2) SpringResourceServer
-3) SpringAuthorizationServerClient
+A Gradle multi-project sample demonstrating a custom Resource Owner Password Credentials (password) grant extension across an authorization server, resource server, and client.
 
-The main classes are OAuth2ResourceOwnerPasswordAuthenticationConverter, OAuth2ResourceOwnerPasswordAuthenticationToken and 
-OAuth2ResourceOwnerPasswordAuthenticationProvider. These classes are present in SpringAuthorizationServer in package oauth2.authentication.
+## Project modules
 
-In SpringAuthorizationServerClient project. Class WebClientConfig has the configuration for password grant type support (contextAttributesMapper). Changes can be done according to need.
+1. `SpringAuthorizationServer`
+2. `SpringResourceServer`
+3. `SpringAuthorizationServerClient`
 
-All are eclipse based gradle projects. All the settings are in application.properties file for all three projects. Like contextpath, port etc. SpringAuthorizationServer is 
-using H2 database. 
+## Key implementation classes
 
-These are the same projects offered by Spring. I just add the Password grant type in the AuthorizationServer and Client as Spring is not providing support 
-for it becasue of OAuth2.1 draft.
+The authorization server includes custom components for the grant flow:
 
-This project is just showing how you can add custom grant type in the SpringAuthorizationServer. Like in my case I added password grant type support to use in my project. Changes
-can be made according to need in the code. Right now it is using version 0.4.2 which is the latest version. Things can be change in upcoming versions of Spring authorization 
-server. So if you update the version in future and have some problem then ask on the Spring forum. 
+- `OAuth2ResourceOwnerPasswordAuthenticationConverter`
+- `OAuth2ResourceOwnerPasswordAuthenticationToken`
+- `OAuth2ResourceOwnerPasswordAuthenticationProvider`
 
-This project is just for demonstration purpose to add custom grant type.
+The client includes WebClient configuration for passing context attributes associated with the sample grant implementation.
 
-All projects should be imported in eclipse fine. 
+## Technology and setup
 
-1) By default SpringAuthorizationServer will run on port 9000 with context path /springauthserver
-2) SpringResourceServer will run on port 8090 with context path /springresourceserver
-3) SpringAuthorizationServerClient will run on port 8080 with context path /springauthserverclient
+- Java 17
+- Spring Boot 2.7.11
+- Spring Authorization Server 0.4.2
+- Gradle multi-project build
 
-The database scripts for SpringAuthorizationServer are present in database/scripts folder. The database settings are defined in application.proeprties.
+Configuration is maintained in the individual module application properties files. Review each module's context path, ports, credentials, and service URLs before starting the applications.
 
-The Urls are also configure in application.proeprties file
+## Important security context
 
-1) After running all three projects. Open the url http://127.0.0.1:8080/springauthserverclient   (This can be change if you change the properties file)
-2) Already a user1 with password field is populated. Login with the user.
-3) There will be three grant types. Client Credentials, Authorization Code and Password.
-4) Click on password grant type and the result will come.
+The Resource Owner Password Credentials grant is legacy and is not recommended for new OAuth2 systems. For modern browser and mobile applications, prefer Authorization Code with PKCE. Treat this repository as an educational example of custom authentication-provider extension points, not as a recommended production architecture.
+
+## Attribution
+
+This project is based on the Spring Authorization Server sample ecosystem. Preserve the original authors' notices and applicable licenses when modifying or redistributing the code.
+
+## Status
+
+Legacy learning/demo project. Upgrade dependencies and replace the grant flow before any real-world deployment.
